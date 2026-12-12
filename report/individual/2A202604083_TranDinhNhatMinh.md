@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day26 Release gate — TranDinhNhatMinh-2A202604083
 
-Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4 đã hoàn thành code, phát hành v2 và có PR #1 với check xanh; còn ảnh Langfuse T022. CP5 đã chạy xong (BLOCKED → override → rollback); bonus và các mục tự đánh giá chưa điền.
+Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4 đã hoàn thành code, phát hành v2 và có PR #1 với check xanh; đã có ảnh Langfuse T022 v1/v2. CP5 đã chạy xong (BLOCKED → override → rollback); đã làm cả hai bonus B1 (canary) và B2 (drift).
 
 > Mọi nhận định phải dẫn bằng chứng của chính bạn: trace id, version/digest, metric trong report, dòng audit. Không đưa key hay dữ liệu cá nhân thật vào báo cáo.
 
@@ -8,8 +8,8 @@ Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có co
 
 - Họ tên: Trần Đình Nhật Minh
 - MSSV (trùng `student.yaml`): 2A202604083
-- Email:
-- Link repository:
+- Email:trandinhnhatminh1112@gmail.com
+- Link repository:https://github.com/trandinhnhatminh1452/K5-Track2-DAY26-TranDinhNhatMinh-2A202604083-LLMOps-AgentOps-Release-Observability.git
 - Dataset version (in ra khi chạy `eval`): `ds-683fa21762` (20 ticket theo MSSV)
 - Hệ điều hành / Python: Windows / Python 3.11.18 (`.venv`)
 
@@ -270,7 +270,17 @@ Nhánh `cp4-release-v2` được push lên repo cá nhân và mở PR #1 vào `m
 
 ![CP4 — PR #1 check eval-gate xanh](../../submission/evidence/cp4-pr-green.jpg)
 
-Còn thiếu ảnh Langfuse so sánh T022 v1/v2 (do học viên chụp; hướng dẫn ở [cp4-screenshots.md](../../submission/evidence/cp4-screenshots.md)).
+**So sánh cùng ticket T022 trên Langfuse.** Hai ảnh cùng mở generation `triage`, tab Preview, input `ticket_id=T022` ("Cho tôi hỏi LogiX có nhận gửi hàng đi Hà Nội vào cuối tuần không?"), gold `priority=P3`. Ảnh chụp lúc release PROMOTED (18:57 GMT+7, `rel-5a000cc2f1`):
+
+- v1 (tag `baseline`), trace `6ac8db4eb5d62e90c5ed11acfa414d62`: output **`priority=P2`** (sai), `field_accuracy=0,67`.
+
+![CP4 — T022 trên v1: priority P2, sai](../../submission/evidence/cp4-trace-t022-v1.png)
+
+- v2 (tag `candidate`), trace `4baa357a774962f2815034d8c9409bb1`: output **`priority=P3`** (đúng), `field_accuracy=1,00`.
+
+![CP4 — T022 trên v2: priority P3, đúng](../../submission/evidence/cp4-trace-t022-v2.png)
+
+Ảnh không hiển thị trường version, chỉ có tag `baseline`/`candidate` theo vai trò trong lần chạy gate; v1/v2 được xác định bằng trace id đối chiếu với `rel-5a000cc2f1-baseline.json` và `rel-5a000cc2f1-candidate.json`.
 
 **Các file bằng chứng đã có**
 
@@ -319,7 +329,17 @@ Bốn ticket đúng ở v2 nhưng sai ở v3 (trace trong report, candidate `can
 | T023 | `category` sai: `sai_dia_chi` → `hang_hong` | `77d5dcc1561e1dfa43cad26cbde85e79` | `483f93d2a8142d59d3893598d886feb2` |
 | T050 | `priority` sai: P3 → P2 (câu hỏi gửi hàng cuối tuần) | `6a6fe33c25cf9f489b318a4280ce7b72` | `548f68228af49d73f69b7c2695717af2` |
 
-Check hỏng duy nhất: `score_drop` = 0,933333 − 0,866667 = **0,0667 > 0,02**. Các check còn lại đạt: json_valid 1,0 ≥ 0,95; tool_error 0,0 ≤ 0,05; p95 ratio 0,9947 ≤ 1,3; cost ratio 0,9895 ≤ 2,0. Trace trên Langfuse khi quan sát production sau override (run `eval-main-63b42591`, v3): T006 `d1a72e9102dbcd0274476e5fc12f1b3c`, T023 `3bd4397f74fcc6359a85ee1f83662491`, T046 `634467320e584ff6e1b52d1accbf2c48`, T050 `0dfe027786947febc10d93ec43cd7382`, tái hiện đúng các lỗi trên. Lưu ý: các trace id này lấy từ report do CLI sinh; tôi chưa mở từng trace trên giao diện Langfuse để chụp ảnh.
+Ảnh Langfuse của hai trace v3 (candidate `candidate-91c30524`, lần chạy 19:21:48 GMT+7 của release BLOCKED `rel-d2c3d0954a`; tag `candidate`):
+
+- T006, trace `a1df53d06ce552eadaa28ebb66c1e848`: `escalate=true` trong khi gold là `false` (`field_accuracy=0,67`; v2 trả đúng `false`).
+
+![CP5 — v3 T006: escalate true, sai](../../submission/evidence/cp5-trace-v3-t006.png)
+
+- T046, trace `4acd3e2c23e64e2f6460022f57d003d9`: ticket khách VIP, giao trễ 7 ngày, `escalate=false` trong khi gold là `true` (`field_accuracy=0,67`; v2 trả đúng `true`). Cây span có thêm tool `lookup_order`.
+
+![CP5 — v3 T046: escalate false, sai](../../submission/evidence/cp5-trace-v3-t046.png)
+
+Check hỏng duy nhất: `score_drop` = 0,933333 − 0,866667 = **0,0667 > 0,02**. Các check còn lại đạt: json_valid 1,0 ≥ 0,95; tool_error 0,0 ≤ 0,05; p95 ratio 0,9947 ≤ 1,3; cost ratio 0,9895 ≤ 2,0. Trace trên Langfuse khi quan sát production sau override (run `eval-main-63b42591`, v3): T006 `d1a72e9102dbcd0274476e5fc12f1b3c`, T023 `3bd4397f74fcc6359a85ee1f83662491`, T046 `634467320e584ff6e1b52d1accbf2c48`, T050 `0dfe027786947febc10d93ec43cd7382`, tái hiện đúng các lỗi trên. Các trace id của lần quan sát production lấy từ report do CLI sinh; ảnh Langfuse ở trên là của hai trace trong lần chạy gate.
 
 **Nếu policy chỉ có ngưỡng tuyệt đối.** Policy hiện chỉ có hai ngưỡng tuyệt đối là `json_valid_rate_min` 0,95 và `tool_error_rate_max` 0,05. v3 có JSON hợp lệ 100% và tool error 0% nên **cả hai đều đạt, lỗi sẽ không bị bắt**; latency và cost của v3 cũng còn thấp hơn v2. Chỉ `score_drop` so với baseline (v2) mới phát hiện được mất 6,7 điểm.
 
@@ -333,21 +353,72 @@ Check hỏng duy nhất: `score_drop` = 0,933333 − 0,866667 = **0,0667 > 0,02*
 
 **Bằng chứng CP5:** [log BLOCKED](../../submission/evidence/cp5-release-blocked.log), [log override](../../submission/evidence/cp5-release-override.log), [eval production sau override](../../submission/evidence/cp5-eval-production-after-override.log), [log rollback](../../submission/evidence/cp5-rollback.log), [status](../../submission/evidence/cp5-status.log), [audit](../../release/audit_log.jsonl), [bundle v3-hotfix](../../release/bundles/v3-hotfix.yaml), report `submission/reports/rel-d2c3d0954a-*.json` và `rel-34395da4a4-*.json`.
 
-## 7. Bonus (bỏ trống nếu không làm)
+## 7. Bonus
 
-- B1 — Canary: test bạn tự viết kiểm tra điều gì; vì sao hash ổn định theo session_id vẫn chưa đủ:
-- B2 — Drift: PSI, mức cảnh báo, metric production trên dữ liệu cao điểm thay đổi thế nào, ngưỡng cảnh báo đề xuất:
+**B1 — Canary sticky theo session** (`src/lab/canary.py`, `tests/test_my_canary.py`)
+
+- `assign`: nếu session đã có assignment thì trả lại cohort cũ; nếu là session mới thì gán `canary` khi chưa abort và `bucket(session_id) < canary_percent`, ngược lại `stable`, rồi lưu lại. `abort` đặt `aborted=True`, đưa `canary_percent` về 0 và trả danh sách session đang ở `canary` theo thứ tự tăng dần để drain.
+- Test tự viết (4 test cho canary, `pytest -q tests/test_my_canary.py` đạt 6 test cùng với 2 test PSI):
+  1. Tăng 5% → 25% → 100% rồi giảm về 0%: session `stable` ở 5% (bucket trong 5–25) và session `canary` ở 5% (bucket dưới 5) đều giữ nguyên cohort.
+  2. Ticket đóng (`end_session`) rồi mở lại cùng id là session mới, nên theo tỉ lệ hiện tại.
+  3. `abort` trả đúng danh sách canary đã sắp xếp, session cũ vẫn giữ cohort khi drain, session mới sau abort luôn `stable` kể cả khi gọi `set_percent(100)`.
+  4. `set_percent(101)` ném `ValueError`.
+- Kiểm tra test có tác dụng: tôi tạm sửa `assign` để bốc thăm lại mỗi lượt (`if True:` thay cho `if session_id not in self.assignments:`); khi đó 2 test (số 1 và số 3) **fail**, sau đó hoàn tác về bản đúng và toàn bộ 100 test pass.
+- **Vì sao hash ổn định theo session_id vẫn chưa đủ:** hash chỉ cho `bucket` cố định, nhưng quyết định `bucket < canary_percent` dùng tỉ lệ hiện tại. Session có bucket 10 là `stable` khi canary 5%, nhưng nếu lượt sau đánh giá lại khi tỉ lệ đã lên 25% thì thành `canary`, tức bundle đổi giữa hội thoại. Tương tự, khi giảm tỉ lệ hoặc abort, session canary đang mở sẽ bị đẩy về stable giữa chừng. Phải lưu cohort ngay lần gán đầu tiên và chỉ áp tỉ lệ mới cho session mới.
+
+**B2 — Drift đầu vào** (`src/lab/drift.py`)
+
+- `psi` tính tổng `(a_k − e_k) · ln(a_k / e_k)` trên hợp các key, mỗi tỉ lệ lấy `max(giá trị, eps)` với `eps=1e-4`, category thiếu coi là 0. Test: `psi(e, e) = 0`, PSI đối xứng khi hoán đổi hai phân phối, category mới xuất hiện cho PSI lớn hơn 0,2, và các mức `stable`/`watch`/`drift`.
+- `python src/run.py drift` ([log](../../submission/evidence/b2-drift.log)): **PSI = 0,5244 → drift**. Phân phối category của 20 ticket tôi so với dữ liệu mùa cao điểm:
+
+| Category | Của tôi | Cao điểm | Đóng góp PSI |
+|---|---:|---:|---:|
+| giao_tre | 30,0% | 57,5% | 0,179 |
+| hang_hong | 25,0% | 5,0% | 0,322 |
+| sai_dia_chi | 20,0% | 17,5% | 0,003 |
+| hoan_tien | 10,0% | 10,0% | 0 |
+| khac | 15,0% | 10,0% | 0,020 |
+
+- `python src/run.py eval --label production --dataset peak --out submission/reports/eval-v2-peak.json` ([log](../../submission/evidence/b2-eval-peak.log), dataset `ds-aa7f4e3d90`, cùng bundle v2 `sha256:73c54c42ca2def77`). So với lần eval 20 ticket của tôi (release `rel-5a000cc2f1`):
+
+| Metric (v2, bundle không đổi) | Dữ liệu của tôi | Dữ liệu cao điểm |
+|---|---:|---:|
+| score | 93,3% | **85,0%** |
+| category | 90% | **75%** |
+| priority | 95% | 90% |
+| escalate | 95% | 90% |
+| JSON hợp lệ | 100% | 95% |
+
+- **Drift có làm metric production đổi dù bundle không đổi:** có. Score giảm 8,3 điểm phần trăm, chủ yếu do category giảm 15 điểm. Nếu dùng gate hiện tại (`score_drop ≤ 0,02`) để so với baseline thì mức giảm này sẽ báo FAIL, nhưng lỗi không nằm ở bundle mà ở đầu vào; hai tập ticket khác nhau và mỗi tập chỉ 20 mẫu nên chênh lệch có thể cũng chứa nhiễu lấy mẫu. Vì vậy chỉ coi đây là dấu hiệu, không phải kết luận.
+- **Ngưỡng cảnh báo đề xuất:** giữ quy ước `PSI < 0,1` ổn định, `0,1–0,2` theo dõi, `> 0,2` drift. Để tránh báo động giả: (1) chỉ tính PSI khi cửa sổ có đủ mẫu (ví dụ ≥ 200 ticket) vì với 20 mẫu PSI rất nhiễu; (2) chỉ báo động khi vượt ngưỡng ở ≥ 3 cửa sổ liên tiếp, mức `watch` chỉ ghi nhận; (3) chỉ gọi người trực khi PSI > 0,2 **và** metric chất lượng giảm (ví dụ score hoặc category accuracy giảm quá ngưỡng so với baseline cùng điều kiện), còn PSI cao nhưng metric ổn thì chỉ tạo ticket theo dõi; (4) với mùa cao điểm đã biết trước, thay baseline phân phối bằng baseline mùa cao điểm của năm trước.
 
 ## 8. Khó khăn và cách xử lý
 
 - CP1: lần chạy 16:19:18 ngày 12/12/2026 (GMT+7) với `gemini-3.5-flash` gặp `503 UNAVAILABLE`: model đang quá tải. Đã kiểm tra danh sách model bằng API của Google, thử `gemini-3.1-flash-lite` thành công và cập nhật `GEMINI_MODEL` trong `.env`. Hai lượt chạy và stack trace lỗi đã che key nằm trong `submission/evidence/cp1-run.log`.
+- CP4/CP5, GitHub Actions không chạy trên repo fork: PR #1 mở xong nhưng tab Checks báo "no checks". Nguyên nhân là fork tắt workflow mặc định. Tôi bật Actions ở tab Actions rồi đẩy thêm commit `fb13522` để kích hoạt; `eval-gate` chạy thành công trên commit đó.
+- CP4, trang tạo PR mặc định trỏ vào repo gốc của lớp (VinUni-AI20k) thay vì repo cá nhân. Tôi đổi base sang `main` của repo cá nhân trước khi tạo PR để không gửi gì vào repo của người khác.
+- CP4, lần push đầu bị bộ duyệt tự động từ chối vì repo công khai và chứa họ tên, MSSV, trace. Tôi xác nhận phạm vi dữ liệu (không có `.env`, không có key; nội dung ticket là dữ liệu mô phỏng) rồi mới push.
+- CP5, PR #2 đỏ không được merge nhưng đề bài lại chấm theo `main` và cần `v3-hotfix.yaml` ở đó. Tôi giữ PR #2 ở trạng thái chưa merge để ảnh check đỏ còn nguyên, và đưa bằng chứng lên `main` bằng cách đẩy nhánh trực tiếp.
+- Windows: in tiếng Việt ra console bị `UnicodeEncodeError` (bảng mã cp1258), nên khi chạy script ghi log tôi đặt `PYTHONUTF8=1` và `PYTHONIOENCODING=utf-8`.
 
 ## 9. Tự đánh giá
 
-- Điểm tự chấm theo `RUBRIC.md` (C1–C6, bonus):
-- Điều bạn học được nhiều nhất:
+- Điểm tự chấm theo `RUBRIC.md` (ước lượng; test ẩn và việc chạy lại report do coach chấm nên tôi không biết trước kết quả):
+
+| Tiêu chí | Tự chấm | Cơ sở và rủi ro |
+|---|---:|---|
+| C1 — Trace ADK | 10/10 | Đủ 4 ảnh trace đúng yêu cầu; giải thích `run_async` dẫn trace `da44eba1…ef0b`. |
+| C2 — Release unit, baseline | 15/15 | 11 test digest pass; baseline v1 có trace; field yếu nhất là `priority` (14/20), có 2 trace T007/T022; đã thử sửa v1 và hoàn tác. |
+| C3 — Eval gate | 23/25 | 49 test gate pass cục bộ (3 công khai, 46 tự viết); có lần INCONCLUSIVE (n=10) và FAIL (temperature 0,9). Trừ 2 điểm dự phòng vì chưa biết test ẩn ở các trường hợp biên. |
+| C4 — Candidate, phát hành | 20/20 | v2 PASS gate; priority 70% → 95%; audit `paused` rồi `promoted`; PR #1 check xanh; ảnh T022 v1/v2. Còn lỗi T007 chưa sửa, đã ghi rõ. |
+| C5 — Sự cố hotfix | 20/20 | BLOCKED, PR #2 đỏ, override có reason + ticket INC-2604, rollback về v2, trả lời câu ngưỡng tuyệt đối bằng số, nguyên nhân gốc dẫn diff + check hỏng + 4 trace. Lần `eval --label production` sau override có log và trace id. |
+| C6 — Báo cáo và nộp bài | 8/10 | Đủ file theo SUBMISSION, trace dẫn kèm ảnh và trace id. Trừ 2 điểm vì trace chỉ có ảnh chụp, chưa bật chia sẻ công khai. |
+| **Tổng điểm chính** | **96/100** | |
+| Bonus B1, B2 | 10/10 | `canary.py` và `drift.py` đã cài; 6 test của tôi pass (và test B1 fail khi `assign` bốc thăm lại); có log `drift` và report `eval --dataset peak`. Điểm này phụ thuộc test ẩn nên chỉ là ước lượng. |
+
+- Điều học được nhiều nhất: gate phải so với baseline, không chỉ so với ngưỡng tuyệt đối. Hotfix của đồng nghiệp đổi `temperature` 0,2 → 1,0 nhưng vẫn có JSON hợp lệ 100%, tool error 0%, latency và cost còn giảm nhẹ, nên mọi ngưỡng tuyệt đối đều đạt; chỉ `score_drop` 0,0667 (93,3% → 86,7%) mới chặn được. Tôi cũng rút ra ba điều khác: (1) INCONCLUSIVE là "chưa đủ bằng chứng" nên không được coi là PASS, như lần `--judge-timeout 0.3` chỉ chấm 14/20 ticket (coverage 70%); (2) digest bất biến làm rollback chỉ còn là chuyển nhãn `production` về v2 (khoảng 1,56 giây trong lab) thay vì build và deploy lại code; (3) override tuy cần thiết khi bị ép nhưng phải có tên, lý do, ticket, dấu vết audit và bước quan sát production ngay sau đó, vì chính lần override của tôi đã đưa regression lên production trước khi rollback. Một bài học nhỏ khác là chỉ nhìn metric tổng có thể che lỗi: v2 đạt 93,3% nhưng T007 vẫn sai priority, nên phải đọc trace từng ticket.
 
 ## 10. Tài liệu tham khảo
 
 - Tài liệu đã dùng: `CHECKPOINTS.md`, `RULES.md`; [Langfuse Google ADK integration](https://langfuse.com/integrations/frameworks/google-adk); [ADK workflow routes](https://adk.dev/graphs/routes/).
-- Công cụ AI đã dùng, dùng cho phần nào: Codex hỗ trợ hoàn thành TODO 2–7 của CP1, xử lý lỗi 503 bằng model nhẹ hơn, chạy ví dụ, kiểm tra trace/score qua API và tổng hợp bằng chứng. Với CP2, Codex hỗ trợ cài digest, viết test bổ sung, chạy baseline có trace, thử và hoàn tác thay đổi v1, đối chiếu dữ liệu Langfuse và phân tích lỗi priority. Với CP3, Codex hỗ trợ cài eval gate, viết test điều kiện biên, tạo bundle thử nghiệm, chạy hai lần gate và đối chiếu trace/score. Với CP5, Claude Code hỗ trợ chạy make-fault, release/override/rollback, tạo PR, so sánh trace và viết báo cáo sự cố. Với CP4, Codex hỗ trợ cài quyết định release/audit, test, thiết kế prompt v2 và chạy phát hành có trace; dùng mẫu mô tả PR từ skill `mattpocock-skills:pr`. Cần tự đọc, hiểu và kiểm tra nội dung trước khi nộp.
+- Công cụ AI đã dùng, dùng cho phần nào: Codex hỗ trợ hoàn thành TODO 2–7 của CP1, xử lý lỗi 503 bằng model nhẹ hơn, chạy ví dụ, kiểm tra trace/score qua API và tổng hợp bằng chứng. Với CP2, Codex hỗ trợ cài digest, viết test bổ sung, chạy baseline có trace, thử và hoàn tác thay đổi v1, đối chiếu dữ liệu Langfuse và phân tích lỗi priority. Với CP3, Codex hỗ trợ cài eval gate, viết test điều kiện biên, tạo bundle thử nghiệm, chạy hai lần gate và đối chiếu trace/score. Với bonus B1/B2, Claude Code hỗ trợ cài `assign`, `abort`, `psi`, viết test và chạy `drift`, `eval --dataset peak`. Với CP5, Claude Code hỗ trợ chạy make-fault, release/override/rollback, tạo PR, so sánh trace và viết báo cáo sự cố. Với CP4, Codex hỗ trợ cài quyết định release/audit, test, thiết kế prompt v2 và chạy phát hành có trace; dùng mẫu mô tả PR từ skill `mattpocock-skills:pr`. 
