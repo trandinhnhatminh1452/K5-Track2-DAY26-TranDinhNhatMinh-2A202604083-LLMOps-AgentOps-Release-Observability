@@ -1,0 +1,767 @@
+{
+  "data": [
+    {
+      "id": "921f5389815364e6",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.326Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.801Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "f56f6c475901c5306439960b130d75e5"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "7d2844937f3c1584",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.326Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.807Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "f56f6c475901c5306439960b130d75e5"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "4772f0df51945972",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.326Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.799Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "676f12960738e965eccf3ca987aeb8f7"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "46d5e353741289b8",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.326Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.804Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "676f12960738e965eccf3ca987aeb8f7"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "fd0ce72eaed8bd46",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.325Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.809Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "f91d7dbe87ec58cf88d4d4266e73c36e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "a35861a4b62f1743",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.325Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.805Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "1b46262ddfc42adb65cbefb5fa9955e0"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "a2deea053bc11490",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.325Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.802Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "b8efeaac150ae7e48f609c466dbd2587"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "99c753b0cefa3805",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.325Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.794Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "f91d7dbe87ec58cf88d4d4266e73c36e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "87ba0fc7a188b8e6",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.325Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.807Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "1b46262ddfc42adb65cbefb5fa9955e0"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "6a48e356bb5c886e",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.325Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:40.000Z",
+      "updatedAt": "2026-12-12T10:04:39.799Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "b8efeaac150ae7e48f609c466dbd2587"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "ffef18c0a6cc4484",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.324Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.430Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "69bb0f05cf7da4e6a41813cdf46f4d8a"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "e7c18517d025c015",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.324Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.424Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "69bb0f05cf7da4e6a41813cdf46f4d8a"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "b97f6d6f795e4f72",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.324Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.466Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "7193ec447cd7fdfffcefc99c63e4f222"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "8f2b16e3a9825097",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.324Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.429Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "7193ec447cd7fdfffcefc99c63e4f222"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "2a77db778f5ee1f8",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.324Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.446Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "d96527682205fd920902f0e7a1d4ec5c"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "1d48f87821a78dac",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.324Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.459Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "d96527682205fd920902f0e7a1d4ec5c"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "11820396b06532bf",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.324Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.459Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "5796a6c31fdd0f5923e70fafa14c562e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "ebd3aeff41fa035c",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.323Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.436Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "83e3e26129adb31ba22ef265e4f38390"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.3333333333333333
+    },
+    {
+      "id": "a1924e2937f47ad2",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.323Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.460Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "b28e6bd0f06b33cd36d74278bffe428e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "6fd1243558ebfdfa",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.323Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.421Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "0d692ba61d36a559a7563c12fdbe29bc"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "6b9e054c5941c6bb",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.323Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.425Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "83e3e26129adb31ba22ef265e4f38390"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "66e55100d99c160f",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.323Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.428Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "0d692ba61d36a559a7563c12fdbe29bc"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "5a579479029e281e",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.323Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.432Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "b28e6bd0f06b33cd36d74278bffe428e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "2b7fe501c2f44a21",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.323Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.429Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "5796a6c31fdd0f5923e70fafa14c562e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "f34f5b45cbe85d32",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.322Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.067Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "63fb9398d1f1cc7e13179d9c0babb8dc"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "c4e118b8f9fb2f9f",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.322Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.058Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "63fb9398d1f1cc7e13179d9c0babb8dc"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "7adb15b19fe9a6dc",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.322Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.050Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "69d8fe5390379183297c8ddea153d378"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "393ab5f511c44ab3",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.322Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:39.000Z",
+      "updatedAt": "2026-12-12T10:04:38.427Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "69d8fe5390379183297c8ddea153d378"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "e29c41e353591e17",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.321Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.059Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "5b0a87d17b9b8fafc811af7e2b299523"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "d340feaff9ebe6aa",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.321Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.060Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "e0b26c228ef499920e230e5ef221da9e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "c6c85f69eeb067d1",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.321Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.049Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "e8e5fa403bb29419d7f89a0659743731"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "c3452c9cc0a408c5",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.321Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.089Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "e8e5fa403bb29419d7f89a0659743731"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "6d65d2e0b30a5d93",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.321Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.065Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "e0b26c228ef499920e230e5ef221da9e"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "68c02bd52777edc3",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.321Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.061Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "5b0a87d17b9b8fafc811af7e2b299523"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "b2d33d5ce95b179d",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.319Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.061Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "86b58f9041c90e29796a4c901aa28bfe"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "a73bd98ec7d26b90",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.319Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.062Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "28e1494281b8497fea6eb084d9a8d43b"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "8b4776da8795f658",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.319Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.057Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "86b58f9041c90e29796a4c901aa28bfe"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "7903671cf6a26b87",
+      "projectId": "[REDACTED]",
+      "name": "json_valid",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.319Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.063Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "7eb825e6607300416a594c0a318a6d13"
+      },
+      "dataType": "NUMERIC",
+      "value": 1
+    },
+    {
+      "id": "478d7cacaec25f04",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.319Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.053Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "7eb825e6607300416a594c0a318a6d13"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    },
+    {
+      "id": "03bdd2bfe284c278",
+      "projectId": "[REDACTED]",
+      "name": "field_accuracy",
+      "source": "API",
+      "timestamp": "2026-12-12T10:04:35.319Z",
+      "environment": "default",
+      "createdAt": "2026-12-12T10:04:38.000Z",
+      "updatedAt": "2026-12-12T10:04:38.053Z",
+      "comment": null,
+      "configId": null,
+      "metadata": {},
+      "subject": {
+        "kind": "trace",
+        "id": "28e1494281b8497fea6eb084d9a8d43b"
+      },
+      "dataType": "NUMERIC",
+      "value": 0.6666666666666666
+    }
+  ],
+  "meta": {
+    "limit": 100
+  }
+}

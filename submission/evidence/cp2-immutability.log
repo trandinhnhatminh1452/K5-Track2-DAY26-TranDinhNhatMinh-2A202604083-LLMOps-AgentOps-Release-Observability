@@ -1,0 +1,9 @@
+CP2 immutability experiment
+Temporary change: params.temperature 0.2 -> 0.3
+Command: python src/run.py eval --label production --no-trace
+File release/bundles/v1.yaml đã bị sửa sau khi đăng ký: digest sha256:f749318531a3be89 khác sha256:417e8368e80dc27a trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
+Exit code: 1
+Original file SHA-256: cbfc496e729f3bc2348d0447082ee1160e0f8c350b34c1415c93325c1e340994
+Restored file SHA-256: cbfc496e729f3bc2348d0447082ee1160e0f8c350b34c1415c93325c1e340994
+Bundle restored byte-for-byte: PASS
+No report or trace generated: rejected before evaluation.

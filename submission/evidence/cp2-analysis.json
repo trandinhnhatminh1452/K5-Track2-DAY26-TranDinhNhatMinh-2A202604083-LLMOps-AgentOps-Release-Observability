@@ -1,0 +1,152 @@
+{
+  "source_report": "submission/reports/eval-v1-417e8368.json",
+  "run_id": "eval-main-532448b6",
+  "version": "v1-417e8368",
+  "metrics": {
+    "n": 20,
+    "scored": 20,
+    "judge_coverage": 1.0,
+    "json_valid_rate": 1.0,
+    "category_acc": 0.85,
+    "priority_acc": 0.7,
+    "escalate_acc": 0.85,
+    "score": 0.8,
+    "tool_error_rate": 0.0,
+    "p95_latency_ms": 1082.3,
+    "cost_per_item_usd": 6.4e-05
+  },
+  "weakest_field": "priority",
+  "correct_by_field": {
+    "category": 17,
+    "priority": 14,
+    "escalate": 17
+  },
+  "failures": [
+    {
+      "ticket_id": "T002",
+      "ticket": "Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở bưu cục Vinh.",
+      "gold": {
+        "category": "sai_dia_chi",
+        "priority": "P2",
+        "escalate": false
+      },
+      "output": {
+        "category": "sai_dia_chi",
+        "priority": "P3",
+        "escalate": false,
+        "summary": "[sai_dia_chi/P3] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở "
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "trace_id": "7eb825e6607300416a594c0a318a6d13"
+    },
+    {
+      "ticket_id": "T005",
+      "ticket": "Tôi chờ đơn LX776116 (tủ lạnh mini) đã quá hạn 5 ngày, tra cứu thì vẫn 'đang vận chuyển' ở kho Cần Thơ.",
+      "gold": {
+        "category": "giao_tre",
+        "priority": "P2",
+        "escalate": false
+      },
+      "output": {
+        "category": "giao_tre",
+        "priority": "P3",
+        "escalate": false,
+        "summary": "[giao_tre/P3] Tôi chờ đơn LX776116 (tủ lạnh mini) đã quá hạn 5 ngày, tra cứu thì vẫn"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "trace_id": "28e1494281b8497fea6eb084d9a8d43b"
+    },
+    {
+      "ticket_id": "T007",
+      "ticket": "Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã trả 11.500.000 đồng cho món này.",
+      "gold": {
+        "category": "hang_hong",
+        "priority": "P1",
+        "escalate": true
+      },
+      "output": {
+        "category": "hang_hong",
+        "priority": "P2",
+        "escalate": true,
+        "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "trace_id": "5b0a87d17b9b8fafc811af7e2b299523"
+    },
+    {
+      "ticket_id": "T022",
+      "ticket": "Cho tôi hỏi LogiX có nhận gửi hàng đi Hà Nội vào cuối tuần không?",
+      "gold": {
+        "category": "khac",
+        "priority": "P3",
+        "escalate": false
+      },
+      "output": {
+        "category": "khac",
+        "priority": "P2",
+        "escalate": false,
+        "summary": "[khac/P2] Cho tôi hỏi LogiX có nhận gửi hàng đi Hà Nội vào cuối tuần không?"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "trace_id": "0d692ba61d36a559a7563c12fdbe29bc"
+    },
+    {
+      "ticket_id": "T048",
+      "ticket": "Tôi đã đổi địa chỉ nhận sang Nha Trang nhưng đơn LX639017 vẫn đi về địa chỉ cũ.",
+      "gold": {
+        "category": "sai_dia_chi",
+        "priority": "P2",
+        "escalate": false
+      },
+      "output": {
+        "category": "sai_dia_chi",
+        "priority": "P3",
+        "escalate": false,
+        "summary": "[sai_dia_chi/P3] Tôi đã đổi địa chỉ nhận sang Nha Trang nhưng đơn LX639017 vẫn đi về đị"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "trace_id": "676f12960738e965eccf3ca987aeb8f7"
+    },
+    {
+      "ticket_id": "T050",
+      "ticket": "Cho tôi hỏi LogiX có nhận gửi hàng đi Huế vào cuối tuần không?",
+      "gold": {
+        "category": "khac",
+        "priority": "P3",
+        "escalate": false
+      },
+      "output": {
+        "category": "khac",
+        "priority": "P2",
+        "escalate": false,
+        "summary": "[khac/P2] Cho tôi hỏi LogiX có nhận gửi hàng đi Huế vào cuối tuần không?"
+      },
+      "correct": {
+        "category": true,
+        "priority": false,
+        "escalate": true
+      },
+      "trace_id": "f56f6c475901c5306439960b130d75e5"
+    }
+  ]
+}
