@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day26 Release gate — TranDinhNhatMinh-2A202604083
 
-Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4–CP5 và các mục chưa có dữ liệu được để trống.
+Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4 đã hoàn thành code và phát hành v2 trong lab; còn PR/CI trên GitHub và ảnh bằng chứng. CP5 và các mục chưa có dữ liệu được để trống.
 
 > Mọi nhận định phải dẫn bằng chứng của chính bạn: trace id, version/digest, metric trong report, dòng audit. Không đưa key hay dữ liệu cá nhân thật vào báo cáo.
 
@@ -212,20 +212,75 @@ Lần eval lúc **18:48:53 ngày 12/12/2026 (GMT+7)** chạy có trace, session 
 
 ## 5. CP4 — Candidate và phát hành
 
-- Bạn sửa gì trong `v2.yaml`, nhắm vào điểm yếu nào ở CP2:
-- Metric v1 → v2 (bảng):
+**Candidate khắc phục điểm yếu priority của CP2**
+
+Bundle mới [v2.yaml](../../release/bundles/v2.yaml) giữ model `logix-mini`, temperature 0,2, max_tokens 256 và schema `lookup_order(order_id)` của v1. Prompt bổ sung:
+
+- P1: sự cố khẩn cấp, khách VIP hoặc hàng hỏng giá trị cao cần ưu tiên xử lý.
+- P2: sự cố vận hành thông thường chưa có dấu hiệu khẩn cấp.
+- P3: câu hỏi thông tin, lịch giao nhận hoặc hướng dẫn dịch vụ.
+- Điều kiện escalate và hai ví dụ phân biệt hàng hỏng giá trị cao với câu hỏi gửi hàng cuối tuần.
+
+Commit message của bundle nêu rõ thay đổi. Digest v2 là **`sha256:73c54c42ca2def77`**. `python src/run.py ci --candidate release/bundles/v2.yaml` đã PASS khi production còn là v1. Toàn bộ `python -m pytest -q` đạt **94 test**, gồm test công khai và test bổ sung cho digest, gate, release. Release tests kiểm tra đầy đủ audit, blocked/paused không dời production, override hợp lệ và không hợp lệ, và tái sử dụng version khi cùng digest.
+
+**Metric của lần promote đầy đủ 20 ticket**
 
 | Metric | v1 | v2 |
-|---|---|---|
-| score | | |
-| category / priority / escalate | | |
-| p95 latency | | |
-| cost / item | | |
+|---|---:|---:|
+| n / judge coverage | 20 / 100% | 20 / 100% |
+| score | 80% | **93,3333%** |
+| category accuracy | 85% | 90% |
+| priority accuracy | 70% | **95%** |
+| escalate accuracy | 85% | 95% |
+| JSON hợp lệ | 100% | 100% |
+| Tool error rate | 0% | 0% |
+| p95 latency mô phỏng | 1082,3 ms | 1169,7 ms |
+| Cost/item mô phỏng | 0,000064 USD | 0,000095 USD |
 
-- Đánh đổi cost/latency so với giới hạn trong policy:
-- Release `paused` (judge-timeout) và `promoted`: release id, đường dẫn evidence:
-- Link PR có check `eval-gate` xanh:
-- So sánh trace v1 và v2 trên cùng một ticket (trace id):
+Priority tăng **25 điểm phần trăm**, từ 14/20 lên 19/20. Score tăng khoảng 13,33 điểm phần trăm. P95 tăng **87,4 ms (8,08%)**, ratio **1,08075** nhỏ hơn giới hạn **1,3**. Cost/item tăng **0,000031 USD (48,4375%)**, ratio **1,484375** nhỏ hơn giới hạn **2,0**. Prompt dài hơn làm tăng input token; chi phí và latency này là số liệu mock, không phải phí Gemini thực tế.
+
+**Audit của hai lần release**
+
+| Thời gian audit (GMT+7, 12/12/2026) | Release ID | Gate | Hành động | Production sau xử lý |
+|---|---|---|---|---|
+| 18:57:01 | `rel-c4701b5ff4` | INCONCLUSIVE | **paused** | v1 |
+| 18:57:07 | `rel-5a000cc2f1` | PASS | **promoted** | v2 |
+
+```text
+python src/run.py release --candidate release/bundles/v2.yaml --judge-timeout 0.3
+python src/run.py release --candidate release/bundles/v2.yaml
+```
+
+Lần đầu vẫn có 20 ticket nhưng mới chấm 14, coverage **70%** cho cả baseline và candidate, thấp hơn 90%; gate không xét chất lượng và không dời nhãn. Candidate đã được đăng ký v2. Lần thứ hai chấm đủ 20/20, cùng digest nên tái sử dụng version v2; đủ năm check PASS thì mới dời nhãn production. Registry cục bộ và Langfuse Prompt Management cùng trỏ tới v2. Mỗi lần xử lý ghi đúng một dòng audit, liên kết tới report baseline/candidate/gate tương ứng.
+
+Đã đọc lại **80 trace và 148 score** của bốn lượt eval (hai baseline và hai candidate), xác nhận ID, version, output và score khớp report. Lần thiếu judge không có `field_accuracy` cho các ticket chưa được chấm; không tạo điểm giả.
+
+**So sánh cùng một ticket và giới hạn còn lại**
+
+Ticket **T022** hỏi gửi hàng đi Hà Nội cuối tuần, gold P3. Trong cùng lần release đầy đủ:
+
+- v1 trace **`6ac8db4eb5d62e90c5ed11acfa414d62`**: `priority=P2`, sai; `field_accuracy=2/3`.
+- v2 trace **`4baa357a774962f2815034d8c9409bb1`**: `priority=P3`, đúng; cả ba field đúng, `field_accuracy=1`.
+
+V2 sửa 5/6 lỗi priority của baseline. Ticket **T007 vẫn sai P2 thay vì gold P1**, tương ứng v1 trace `4a37294efb4ccc12a0ae66b67adc72de` và v2 trace `6c54fd1e6da7bb95778b33098886b032`. Vì vậy không kết luận v2 đúng 100%; không sửa bundle đã đăng ký để che lỗi còn lại.
+
+**PR, CI và ảnh bằng chứng — còn thiếu**
+
+Đã chuẩn bị nhánh `cp4-release-v2`, commit code/candidate `bc36e40`, nội dung PR và xác nhận repo GitHub có quyền push, Actions đã bật. Bước push bị bộ xét duyệt tự động từ chối vì repo công khai và commit xuất code, báo cáo, log/trace, ảnh cùng thông tin học viên. Chưa có PR, chưa có check CI GitHub, chưa merge. Cần người dùng xác nhận đúng phạm vi dữ liệu và repo trước khi tiếp tục; không coi kết quả CI cục bộ là bằng chứng GitHub Actions.
+
+Cần bổ sung ảnh PR có check `eval-gate` xanh và ảnh so sánh T022 v1/v2 trên Langfuse. Hướng dẫn ở [bằng chứng CP4 còn thiếu](../../submission/evidence/cp4-screenshots.md).
+
+**Các file bằng chứng đã có**
+
+- [Audit log do CLI sinh](../../release/audit_log.jsonl)
+- [Registry hiện tại](../../release/registry.json)
+- [Log PAUSED](../../submission/evidence/cp4-release-paused.log)
+- [Log PROMOTED](../../submission/evidence/cp4-release-promoted.log)
+- [Baseline của lần PAUSED](../../submission/reports/rel-c4701b5ff4-baseline.json), [candidate](../../submission/reports/rel-c4701b5ff4-candidate.json), [gate](../../submission/reports/rel-c4701b5ff4-gate.json)
+- [Baseline của lần PROMOTED](../../submission/reports/rel-5a000cc2f1-baseline.json), [candidate](../../submission/reports/rel-5a000cc2f1-candidate.json), [gate](../../submission/reports/rel-5a000cc2f1-gate.json)
+- [Export Langfuse](../../submission/evidence/cp4-langfuse-export.json)
+- [Kiểm chứng release và so sánh metric/trace](../../submission/evidence/cp4-verification.json)
+- [Phạm vi push đang chờ xác nhận](../../submission/evidence/cp4-github-review.md)
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
@@ -255,4 +310,4 @@ Lần eval lúc **18:48:53 ngày 12/12/2026 (GMT+7)** chạy có trace, session 
 ## 10. Tài liệu tham khảo
 
 - Tài liệu đã dùng: `CHECKPOINTS.md`, `RULES.md`; [Langfuse Google ADK integration](https://langfuse.com/integrations/frameworks/google-adk); [ADK workflow routes](https://adk.dev/graphs/routes/).
-- Công cụ AI đã dùng, dùng cho phần nào: Codex hỗ trợ hoàn thành TODO 2–7 của CP1, xử lý lỗi 503 bằng model nhẹ hơn, chạy ví dụ, kiểm tra trace/score qua API và tổng hợp bằng chứng. Với CP2, Codex hỗ trợ cài digest, viết test bổ sung, chạy baseline có trace, thử và hoàn tác thay đổi v1, đối chiếu dữ liệu Langfuse và phân tích lỗi priority. Với CP3, Codex hỗ trợ cài eval gate, viết test điều kiện biên, tạo bundle thử nghiệm, chạy hai lần gate và đối chiếu trace/score. Cần tự đọc, hiểu và kiểm tra nội dung trước khi nộp.
+- Công cụ AI đã dùng, dùng cho phần nào: Codex hỗ trợ hoàn thành TODO 2–7 của CP1, xử lý lỗi 503 bằng model nhẹ hơn, chạy ví dụ, kiểm tra trace/score qua API và tổng hợp bằng chứng. Với CP2, Codex hỗ trợ cài digest, viết test bổ sung, chạy baseline có trace, thử và hoàn tác thay đổi v1, đối chiếu dữ liệu Langfuse và phân tích lỗi priority. Với CP3, Codex hỗ trợ cài eval gate, viết test điều kiện biên, tạo bundle thử nghiệm, chạy hai lần gate và đối chiếu trace/score. Với CP4, Codex hỗ trợ cài quyết định release/audit, test, thiết kế prompt v2 và chạy phát hành có trace; dùng mẫu mô tả PR từ skill `mattpocock-skills:pr`. Cần tự đọc, hiểu và kiểm tra nội dung trước khi nộp.

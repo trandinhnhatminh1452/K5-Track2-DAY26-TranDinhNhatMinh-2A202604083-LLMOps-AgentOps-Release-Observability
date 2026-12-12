@@ -9,10 +9,19 @@
       "commit_message": "v1 baseline production",
       "created_at": "2026-12-12T10:04:31+00:00",
       "langfuse_version": 1
+    },
+    {
+      "version": 2,
+      "digest": "sha256:73c54c42ca2def77",
+      "bundle_path": "release/bundles/v2.yaml",
+      "model": "logix-mini",
+      "commit_message": "v2: làm rõ P1/P2/P3, điều kiện escalate và ví dụ phân loại; giữ logix-mini",
+      "created_at": "2026-12-12T11:57:01+00:00",
+      "langfuse_version": 2
     }
   ],
   "labels": {
-    "production": 1
+    "production": 2
   },
   "label_history": [
     {
@@ -21,6 +30,13 @@
       "to": 1,
       "at": "2026-12-12T10:04:32+00:00",
       "reason": "bootstrap"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T11:57:07+00:00",
+      "reason": "release rel-5a000cc2f1: gate PASS (gate-v1)"
     }
   ]
 }
