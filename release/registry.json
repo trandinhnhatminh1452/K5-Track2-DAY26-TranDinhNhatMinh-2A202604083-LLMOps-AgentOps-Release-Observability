@@ -18,6 +18,15 @@
       "commit_message": "v2: làm rõ P1/P2/P3, điều kiện escalate và ví dụ phân loại; giữ logix-mini",
       "created_at": "2026-12-12T11:57:01+00:00",
       "langfuse_version": 2
+    },
+    {
+      "version": 3,
+      "digest": "sha256:a593ea775d5c2048",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Câu trả lời tự nhiên, bớt máy móc cho đội CSKH",
+      "created_at": "2026-12-12T12:21:51+00:00",
+      "langfuse_version": 3
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T11:57:07+00:00",
       "reason": "release rel-5a000cc2f1: gate PASS (gate-v1)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T12:22:10+00:00",
+      "reason": "release rel-34395da4a4: emergency-promotion-v1: Sales yeu cau len ngay toi nay; gate FAIL score_drop 0.0667, chap nhan rui ro tam thoi, se rollback neu regression (INC-2604)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T12:22:19+00:00",
+      "reason": "rollback: v3-hotfix lam score giam 6.7 diem (93.3% -> 86.7%), sai escalate/category/priority tren 4 ticket (INC-2604)"
     }
   ]
 }

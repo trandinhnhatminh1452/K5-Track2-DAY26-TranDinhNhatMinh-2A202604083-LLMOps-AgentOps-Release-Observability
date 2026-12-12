@@ -1,0 +1,15 @@
+== release v3-hotfix (expect BLOCKED)
+baseline : n=20 (chấm 20, coverage 100.0%) | score 93.3% [cat 90.0%, pri 95.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1170 ms | cost/item $0.000095
+candidate: n=20 (chấm 20, coverage 100.0%) | score 86.7% [cat 85.0%, pri 90.0%, esc 85.0%] | json_valid 100.0% | tool_err 0.0% | p95 1164 ms | cost/item $0.000094
+
+GATE (gate-v1): FAIL
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [X  ] score_drop               0.0667 <= 0.02
+  [OK ] p95_latency_ratio        0.9947 <= 1.3
+  [OK ] cost_ratio               0.9895 <= 2.0
+  - score_drop: 0.066666 không thỏa <= 0.02.
+
+=> BLOCKED | release rel-d2c3d0954a | candidate v3 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-d2c3d0954a-baseline.json', 'candidate': 'submission/reports/rel-d2c3d0954a-candidate.json', 'gate': 'submission/reports/rel-d2c3d0954a-gate.json'}
+exit=0
