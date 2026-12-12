@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day26 Release gate — TranDinhNhatMinh-2A202604083
 
-Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4 đã hoàn thành code và phát hành v2 trong lab; còn PR/CI trên GitHub và ảnh bằng chứng. CP5 và các mục chưa có dữ liệu được để trống.
+Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4 đã hoàn thành code, phát hành v2 và có PR #1 với check xanh; còn ảnh Langfuse T022. CP5 và các mục chưa có dữ liệu được để trống.
 
 > Mọi nhận định phải dẫn bằng chứng của chính bạn: trace id, version/digest, metric trong report, dòng audit. Không đưa key hay dữ liệu cá nhân thật vào báo cáo.
 
@@ -264,11 +264,13 @@ Ticket **T022** hỏi gửi hàng đi Hà Nội cuối tuần, gold P3. Trong c�
 
 V2 sửa 5/6 lỗi priority của baseline. Ticket **T007 vẫn sai P2 thay vì gold P1**, tương ứng v1 trace `4a37294efb4ccc12a0ae66b67adc72de` và v2 trace `6c54fd1e6da7bb95778b33098886b032`. Vì vậy không kết luận v2 đúng 100%; không sửa bundle đã đăng ký để che lỗi còn lại.
 
-**PR, CI và ảnh bằng chứng — còn thiếu**
+**PR, CI và ảnh bằng chứng**
 
-Đã chuẩn bị nhánh `cp4-release-v2`, commit code/candidate `bc36e40`, nội dung PR và xác nhận repo GitHub có quyền push, Actions đã bật. Bước push bị bộ xét duyệt tự động từ chối vì repo công khai và commit xuất code, báo cáo, log/trace, ảnh cùng thông tin học viên. Chưa có PR, chưa có check CI GitHub, chưa merge. Cần người dùng xác nhận đúng phạm vi dữ liệu và repo trước khi tiếp tục; không coi kết quả CI cục bộ là bằng chứng GitHub Actions.
+Nhánh `cp4-release-v2` được push lên repo cá nhân và mở PR #1 vào `main` của chính repo này: https://github.com/trandinhnhatminh1452/K5-Track2-DAY26-TranDinhNhatMinh-2A202604083-LLMOps-AgentOps-Release-Observability/pull/1. Repo là fork nên phải bấm bật Actions trước; sau đó workflow `eval-gate` chạy trên commit `fb13522` và **hoàn thành thành công** (chạy `pytest -q` rồi `run.py ci --candidate release/bundles/v2.yaml`). Ảnh check xanh: [cp4-pr-green.jpg](../../submission/evidence/cp4-pr-green.jpg).
 
-Cần bổ sung ảnh PR có check `eval-gate` xanh và ảnh so sánh T022 v1/v2 trên Langfuse. Hướng dẫn ở [bằng chứng CP4 còn thiếu](../../submission/evidence/cp4-screenshots.md).
+![CP4 — PR #1 check eval-gate xanh](../../submission/evidence/cp4-pr-green.jpg)
+
+Còn thiếu ảnh Langfuse so sánh T022 v1/v2 (do học viên chụp; hướng dẫn ở [cp4-screenshots.md](../../submission/evidence/cp4-screenshots.md)).
 
 **Các file bằng chứng đã có**
 
@@ -280,7 +282,6 @@ Cần bổ sung ảnh PR có check `eval-gate` xanh và ảnh so sánh T022 v1/v
 - [Baseline của lần PROMOTED](../../submission/reports/rel-5a000cc2f1-baseline.json), [candidate](../../submission/reports/rel-5a000cc2f1-candidate.json), [gate](../../submission/reports/rel-5a000cc2f1-gate.json)
 - [Export Langfuse](../../submission/evidence/cp4-langfuse-export.json)
 - [Kiểm chứng release và so sánh metric/trace](../../submission/evidence/cp4-verification.json)
-- [Phạm vi push đang chờ xác nhận](../../submission/evidence/cp4-github-review.md)
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
