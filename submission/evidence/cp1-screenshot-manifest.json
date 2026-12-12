@@ -1,0 +1,78 @@
+{
+    "images":  [
+                   {
+                       "sources":  [
+                                       {
+                                           "y":  0,
+                                           "sha256":  "5bdd1db17bc65850d8e9c95ba33adbd7a49ce3c9bd6f8f106f0390dcdc7e0cdd",
+                                           "filename":  "Screenshot 2026-12-12 165411.png",
+                                           "x":  0
+                                       }
+                                   ],
+                       "width":  2468,
+                       "sha256":  "5bdd1db17bc65850d8e9c95ba33adbd7a49ce3c9bd6f8f106f0390dcdc7e0cdd",
+                       "method":  "original file copied unchanged",
+                       "height":  1366,
+                       "file":  "cp1-trace-example1.png"
+                   },
+                   {
+                       "sources":  [
+                                       {
+                                           "y":  0,
+                                           "sha256":  "ed09dc45161176a64beb55491eca256668b22c38e11679b81d759fdabaff34ec",
+                                           "filename":  "Screenshot 2026-12-12 165528.png",
+                                           "x":  0
+                                       },
+                                       {
+                                           "y":  1402,
+                                           "sha256":  "835ef3834d4b45124f581c6325362752b15111c6a60bd81f866fd8ec0d1f6d77",
+                                           "filename":  "Screenshot 2026-12-12 165533.png",
+                                           "x":  0
+                                       }
+                                   ],
+                       "width":  2464,
+                       "sha256":  "89b65a6b48f651c2d4ef82b3d735de7b003de8e8f100cbf7eb1bf870bedfb21c",
+                       "method":  "vertical concatenation, no scaling or cropping, 16px separator",
+                       "height":  2766,
+                       "file":  "cp1-trace-named.png"
+                   },
+                   {
+                       "sources":  [
+                                       {
+                                           "y":  0,
+                                           "sha256":  "a19b324207bc71bcc531201ff92aab40a4fb58655033b918a87b3a4ee6dfb0f4",
+                                           "filename":  "Screenshot 2026-12-12 165619.png",
+                                           "x":  0
+                                       },
+                                       {
+                                           "y":  1390,
+                                           "sha256":  "2ee621bd6c9e569acbaa8c59c9fb0a6e591c385d8a188deac5d80e9314dffb30",
+                                           "filename":  "Screenshot 2026-12-12 165623.png",
+                                           "x":  0
+                                       }
+                                   ],
+                       "width":  2464,
+                       "sha256":  "4462810fd50a9694afaa2b3801217de0fb38c0644efda1fc76ca1bf4664dddc5",
+                       "method":  "vertical concatenation, no scaling or cropping, 16px separator",
+                       "height":  2758,
+                       "file":  "cp1-trace-pipeline.png"
+                   },
+                   {
+                       "sources":  [
+                                       {
+                                           "y":  0,
+                                           "sha256":  "b956b48d473f9ec3dd3b33fe14564faa6dc0ebbb1908bc1c15375d5d9154afd3",
+                                           "filename":  "Screenshot 2026-12-12 165703.png",
+                                           "x":  0
+                                       }
+                                   ],
+                       "width":  2458,
+                       "sha256":  "b956b48d473f9ec3dd3b33fe14564faa6dc0ebbb1908bc1c15375d5d9154afd3",
+                       "method":  "original file copied unchanged",
+                       "height":  1368,
+                       "file":  "cp1-trace-score.png"
+                   }
+               ],
+    "description":  "CP1 evidence from user-provided Langfuse screenshots",
+    "pixel_preservation_verified":  true
+}

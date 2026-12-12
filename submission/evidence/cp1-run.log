@@ -1,0 +1,458 @@
+
+=== CP1 run: 2026-12-12T16:19:18+07:00 ===
+Langfuse client is authenticated and ready!
+
+=== Part 1: Google ADK + Langfuse ===
+
+--- Example 1: Hello world agent with a tool call ---
+Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\tracing.py", line 260, in _start_inference_span
+    from opentelemetry.util.genai.invocation import CLIENT_INFERENCE_CONTEXT_KEY
+ModuleNotFoundError: No module named 'opentelemetry.util.genai'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 327, in __call__
+    return await wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 252, in _aiter
+    async for event in generator:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8437, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8276, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 6868, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2433, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2366, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2341, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Agent error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node hello_agent failed.
+Traceback (most recent call last):
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node hello_agent failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 327, in __call__
+    return await wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 252, in _aiter
+    async for event in generator:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8437, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8276, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 6868, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2433, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2366, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2341, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Traceback (most recent call last):
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 273, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_dynamic_node_scheduler.py", line 859, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node hello_agent failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\src\part1_adk_tracing.py", line 199, in <module>
+    main()
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\src\part1_adk_tracing.py", line 193, in main
+    asyncio.run(run_part1_google_adk(langfuse))
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\src\part1_adk_tracing.py", line 74, in run_part1_google_adk
+    for event in runner.run(user_id=USER_ID, session_id=SESSION_ID, new_message=user_msg):
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 1122, in run
+    raise agent_error
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 1075, in _asyncio_thread_main
+    asyncio.run(_invoke_run_async())
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 1070, in _invoke_run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 188, in _aiter
+    async for event in generator:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 1234, in run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 581, in _run_node_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 306, in _run
+    await runner._cleanup_root_task(  # pylint: disable=protected-access
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 327, in __call__
+    return await wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 252, in _aiter
+    async for event in generator:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8437, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8276, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 6868, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2433, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2366, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2341, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+
+Exit code: 1
+
+=== CP1 run: 2026-12-12T16:20:23+07:00; model: gemini-3.1-flash-lite ===
+Langfuse client is authenticated and ready!
+
+=== Part 1: Google ADK + Langfuse ===
+
+--- Example 1: Hello world agent with a tool call ---
+Hello Langfuse 👋! How can I help you today?
+
+--- Example 2: Named and filterable traces ---
+Hello Langfuse 👋! How can I help you today?
+
+--- Example 3: Multi-agent pipeline with Workflow ---
+[researcher] * Langfuse is an open-source observability and analytics platform specifically designed for LLM-based applications to track performance, quality, and cost.
+* It provides features like prompt management, evaluation frameworks, and tracing to help developers monitor and debug their AI agents and workflows in real time.
+[writer] Langfuse is a helpful open-source platform that gives you the tools to monitor, debug, and optimize your LLM applications in real time through comprehensive tracing, evaluation, and prompt management.
+
+--- Example 4: Score traces with user feedback ---
+Hello Langfuse 👋! How can I help you today?
+Scored trace_id: fb99c8025078405955c66a7d2f015f67
+
+Exit code: 0
