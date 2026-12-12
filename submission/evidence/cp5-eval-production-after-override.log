@@ -1,0 +1,5 @@
+== 2026-12-12T19:22:10+07:00 eval --label production (quan sat sau override)
+v3-hotfix.yaml [sha256:a593ea775d5c2048] dataset ds-683fa21762
+  n=20 (chấm 20, coverage 100.0%) | score 86.7% [cat 85.0%, pri 90.0%, esc 85.0%] | json_valid 100.0% | tool_err 0.0% | p95 1164 ms | cost/item $0.000094
+  report: C:\Users\minh\OneDrive\Desktop\K5-Track2-DAY26-TranDinhNhatMinnh-2A202604083-LLMOps-AgentOps-Release-Observability\submission\reports\eval-v3-hotfix-a593ea77.json
+exit=0

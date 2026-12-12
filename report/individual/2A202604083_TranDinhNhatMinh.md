@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Day26 Release gate — TranDinhNhatMinh-2A202604083
 
-Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4 đã hoàn thành code, phát hành v2 và có PR #1 với check xanh; còn ảnh Langfuse T022. CP5 và các mục chưa có dữ liệu được để trống.
+Báo cáo đang được bổ sung theo từng checkpoint; CP1–CP3 đã có code, kết quả chạy và bằng chứng. CP4 đã hoàn thành code, phát hành v2 và có PR #1 với check xanh; còn ảnh Langfuse T022. CP5 đã chạy xong (BLOCKED → override → rollback); bonus và các mục tự đánh giá chưa điền.
 
 > Mọi nhận định phải dẫn bằng chứng của chính bạn: trace id, version/digest, metric trong report, dòng audit. Không đưa key hay dữ liệu cá nhân thật vào báo cáo.
 
@@ -285,14 +285,53 @@ Còn thiếu ảnh Langfuse so sánh T022 v1/v2 (do học viên chụp; hướng
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
-- **Timeline** (giờ, sự kiện, release id): hotfix → gate chặn → override → phát hiện regression → rollback:
-- **Thay đổi trong hotfix** (`diff` với v2):
-- **Nguyên nhân gốc** và chuỗi bằng chứng: trường bị đổi → biểu hiện trong trace (≥ 2 trace id) → check gate hỏng (giá trị so với ngưỡng):
-- **Nếu policy chỉ có ngưỡng tuyệt đối**, lỗi này có bị bắt không? (dẫn số):
-- **Override:** reason, ticket. Override nên được kiểm soát thế nào:
-- **Rollback:** lệnh, thời gian thực hiện, vì sao nhanh hơn rollback code:
-- **Phòng ngừa:** bạn sẽ đổi gì trong policy/quy trình:
-- Link PR có check `eval-gate` đỏ:
+Tóm tắt: hotfix `v3-hotfix` (digest `sha256:a593ea775d5c2048`) đổi `temperature` từ 0,2 lên 1,0 mà commit message chỉ nói "câu trả lời tự nhiên hơn". Gate chặn vì `score_drop` 0,0667 > 0,02. Sau khi bị ép override, production chạy v3 khoảng 9 giây trong lab rồi rollback về v2.
+
+**Timeline** (GMT+7, 12/12/2026; giờ lấy từ audit/log)
+
+| Giờ | Sự kiện | Release id / bằng chứng |
+|---|---|---|
+| 19:2x | `make-fault` sinh `v3-hotfix.yaml` từ production v2; commit `e6ea345`, mở PR #2 | `eval-gate` đỏ, ảnh [cp5-pr-red.jpg](../../submission/evidence/cp5-pr-red.jpg) |
+| 19:21:51 | `release --candidate v3-hotfix.yaml` → **BLOCKED**, production vẫn v2 | `rel-d2c3d0954a` |
+| 19:22:10 | Sales ép: override `emergency-promotion-v1`, ticket INC-2604 → **OVERRIDE-PROMOTED**, production = v3 | `rel-34395da4a4` |
+| 19:22:14 | `eval --label production` quan sát v3: score 86,7% | report `eval-v3-hotfix-a593ea77.json` |
+| 19:22:19 | `rollback --to-version 2` → **rolled-back**, production = v2 | `rel-1832b34e51` |
+
+![CP5 — PR #2 check eval-gate đỏ](../../submission/evidence/cp5-pr-red.jpg)
+
+**Thay đổi trong hotfix (`diff` với v2).** Đã parse cả hai YAML: ngoài `description` và `commit_message` (không nằm trong digest), trường quyết định hành vi duy nhất khác là **`params.temperature`: 0,2 → 1,0**. Prompt và `tools` giống v2 (khác nhau chỉ ở định dạng/xuống dòng YAML). Model vẫn `logix-mini`. Commit message của đồng nghiệp không nhắc tới việc đổi temperature.
+
+**Nguyên nhân gốc và chuỗi bằng chứng.** Temperature 1,0 làm output kém ổn định, ngược với mục tiêu "bớt máy móc". Report gate `rel-d2c3d0954a` (baseline = v2, candidate = v3, cùng 20 ticket, coverage 100%):
+
+| Metric | v2 (baseline) | v3-hotfix |
+|---|---:|---:|
+| score | 93,3% | **86,7%** |
+| category | 90% | 85% |
+| priority | 95% | 90% |
+| escalate | 95% | **85%** |
+
+Bốn ticket đúng ở v2 nhưng sai ở v3 (trace trong report, candidate `candidate-91c30524`):
+
+| Ticket | Biểu hiện ở v3 | Trace v2 | Trace v3 |
+|---|---|---|---|
+| T006 | `escalate` false → true, sai (gold false); ticket hoàn tiền 2.900.000 đồng | `bb2177a5b010380c68d2455f633f7bb7` | `a1df53d06ce552eadaa28ebb66c1e848` |
+| T046 | `escalate` true → false, sai (gold true); khách VIP, giao trễ 7 ngày | `d1bba3b7addc81d1c082810354631f8c` | `4acd3e2c23e64e2f6460022f57d003d9` |
+| T023 | `category` sai: `sai_dia_chi` → `hang_hong` | `77d5dcc1561e1dfa43cad26cbde85e79` | `483f93d2a8142d59d3893598d886feb2` |
+| T050 | `priority` sai: P3 → P2 (câu hỏi gửi hàng cuối tuần) | `6a6fe33c25cf9f489b318a4280ce7b72` | `548f68228af49d73f69b7c2695717af2` |
+
+Check hỏng duy nhất: `score_drop` = 0,933333 − 0,866667 = **0,0667 > 0,02**. Các check còn lại đạt: json_valid 1,0 ≥ 0,95; tool_error 0,0 ≤ 0,05; p95 ratio 0,9947 ≤ 1,3; cost ratio 0,9895 ≤ 2,0. Trace trên Langfuse khi quan sát production sau override (run `eval-main-63b42591`, v3): T006 `d1a72e9102dbcd0274476e5fc12f1b3c`, T023 `3bd4397f74fcc6359a85ee1f83662491`, T046 `634467320e584ff6e1b52d1accbf2c48`, T050 `0dfe027786947febc10d93ec43cd7382`, tái hiện đúng các lỗi trên. Lưu ý: các trace id này lấy từ report do CLI sinh; tôi chưa mở từng trace trên giao diện Langfuse để chụp ảnh.
+
+**Nếu policy chỉ có ngưỡng tuyệt đối.** Policy hiện chỉ có hai ngưỡng tuyệt đối là `json_valid_rate_min` 0,95 và `tool_error_rate_max` 0,05. v3 có JSON hợp lệ 100% và tool error 0% nên **cả hai đều đạt, lỗi sẽ không bị bắt**; latency và cost của v3 cũng còn thấp hơn v2. Chỉ `score_drop` so với baseline (v2) mới phát hiện được mất 6,7 điểm.
+
+**Override.** Lệnh dùng đường có tên `emergency-promotion-v1`, reason "Sales yeu cau len ngay toi nay; gate FAIL score_drop 0.0667, chap nhan rui ro tam thoi, se rollback neu regression", ticket **INC-2604** (do tôi tự đặt). Cách kiểm soát đề xuất: chỉ cho dùng các đường override có tên trong policy; bắt buộc reason + ticket; mọi override ghi audit; thêm người duyệt khác với người yêu cầu (hiện CLI chưa có); override có hạn (vd 24h) và tự rollback nếu `eval` production sau đó vẫn FAIL; thông báo cho owner và đọc lại số liệu production ngay sau khi override.
+
+**Rollback.** Lệnh: `python src/run.py rollback --to-version 2 --reason "<lý do>" --ticket INC-2604`. Thực thi mất khoảng **1,56 giây** (đo bằng `date`, trong [cp5-rollback.log](../../submission/evidence/cp5-rollback.log)). Cần có v2 đã đăng ký với digest bất biến, reason và ticket. Nhanh hơn rollback code vì chỉ chuyển con trỏ nhãn `production` về version đã được kiểm chứng; không phải revert/build/deploy lại, và bundle v2 vẫn nguyên đúng digest `sha256:73c54c42ca2def77`. Con số này là của lab (production là nhãn trong registry), không phải thời gian deploy thật.
+
+**Phòng ngừa.** (1) Giữ `score_drop` so với baseline và thêm ngưỡng riêng cho `escalate`/field quan trọng, vì mức score tổng chỉ giảm 6,7 điểm nhưng escalate giảm 10 điểm. (2) Yêu cầu commit message mô tả mọi thay đổi tham số; CI in diff các trường pinned (`params`, `prompt`, `tools`) trong PR. (3) Giới hạn `temperature` tối đa trong policy cho bundle phân loại. (4) Override cần hai người và có hạn. (5) Chạy lại eval trên production ngay sau mọi promote/override.
+
+**Link PR có check `eval-gate` đỏ:** https://github.com/trandinhnhatminh1452/K5-Track2-DAY26-TranDinhNhatMinh-2A202604083-LLMOps-AgentOps-Release-Observability/pull/2 (không merge).
+
+**Bằng chứng CP5:** [log BLOCKED](../../submission/evidence/cp5-release-blocked.log), [log override](../../submission/evidence/cp5-release-override.log), [eval production sau override](../../submission/evidence/cp5-eval-production-after-override.log), [log rollback](../../submission/evidence/cp5-rollback.log), [status](../../submission/evidence/cp5-status.log), [audit](../../release/audit_log.jsonl), [bundle v3-hotfix](../../release/bundles/v3-hotfix.yaml), report `submission/reports/rel-d2c3d0954a-*.json` và `rel-34395da4a4-*.json`.
 
 ## 7. Bonus (bỏ trống nếu không làm)
 
@@ -311,4 +350,4 @@ Còn thiếu ảnh Langfuse so sánh T022 v1/v2 (do học viên chụp; hướng
 ## 10. Tài liệu tham khảo
 
 - Tài liệu đã dùng: `CHECKPOINTS.md`, `RULES.md`; [Langfuse Google ADK integration](https://langfuse.com/integrations/frameworks/google-adk); [ADK workflow routes](https://adk.dev/graphs/routes/).
-- Công cụ AI đã dùng, dùng cho phần nào: Codex hỗ trợ hoàn thành TODO 2–7 của CP1, xử lý lỗi 503 bằng model nhẹ hơn, chạy ví dụ, kiểm tra trace/score qua API và tổng hợp bằng chứng. Với CP2, Codex hỗ trợ cài digest, viết test bổ sung, chạy baseline có trace, thử và hoàn tác thay đổi v1, đối chiếu dữ liệu Langfuse và phân tích lỗi priority. Với CP3, Codex hỗ trợ cài eval gate, viết test điều kiện biên, tạo bundle thử nghiệm, chạy hai lần gate và đối chiếu trace/score. Với CP4, Codex hỗ trợ cài quyết định release/audit, test, thiết kế prompt v2 và chạy phát hành có trace; dùng mẫu mô tả PR từ skill `mattpocock-skills:pr`. Cần tự đọc, hiểu và kiểm tra nội dung trước khi nộp.
+- Công cụ AI đã dùng, dùng cho phần nào: Codex hỗ trợ hoàn thành TODO 2–7 của CP1, xử lý lỗi 503 bằng model nhẹ hơn, chạy ví dụ, kiểm tra trace/score qua API và tổng hợp bằng chứng. Với CP2, Codex hỗ trợ cài digest, viết test bổ sung, chạy baseline có trace, thử và hoàn tác thay đổi v1, đối chiếu dữ liệu Langfuse và phân tích lỗi priority. Với CP3, Codex hỗ trợ cài eval gate, viết test điều kiện biên, tạo bundle thử nghiệm, chạy hai lần gate và đối chiếu trace/score. Với CP5, Claude Code hỗ trợ chạy make-fault, release/override/rollback, tạo PR, so sánh trace và viết báo cáo sự cố. Với CP4, Codex hỗ trợ cài quyết định release/audit, test, thiết kế prompt v2 và chạy phát hành có trace; dùng mẫu mô tả PR từ skill `mattpocock-skills:pr`. Cần tự đọc, hiểu và kiểm tra nội dung trước khi nộp.

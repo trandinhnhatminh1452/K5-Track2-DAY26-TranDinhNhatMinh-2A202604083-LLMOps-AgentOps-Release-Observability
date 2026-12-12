@@ -1,0 +1,11 @@
+production -> v2 sha256:73c54c42ca2def77 (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:73c54c42ca2def77 logix-mini release/bundles/v2.yaml | v2: làm rõ P1/P2/P3, điều kiện escalate và ví dụ phân loại; giữ logix-mini <- production
+  v3 sha256:a593ea775d5c2048 logix-mini release/bundles/v3-hotfix.yaml | Câu trả lời tự nhiên, bớt máy móc cho đội CSKH
+
+Audit gần nhất:
+  2026-12-12T11:57:01+00:00 rel-c4701b5ff4 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T11:57:07+00:00 rel-5a000cc2f1 PASS         promoted           v2 -> production v2
+  2026-12-12T12:21:51+00:00 rel-d2c3d0954a FAIL         blocked            v3 -> production v2
+  2026-12-12T12:22:10+00:00 rel-34395da4a4 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T12:22:19+00:00 rel-1832b34e51 ROLLBACK     rolled-back        v2 -> production v2
