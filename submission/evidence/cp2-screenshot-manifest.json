@@ -1,0 +1,27 @@
+{
+    "images":  [
+                   {
+                       "method":  "original screenshot copied byte-for-byte",
+                       "sha256":  "cf2c350baead4535e633391fa1fa5fc50ebfb0298d97ec15d435f1dd7b304f4a",
+                       "purpose":  "v1-417e8368 and eval-main-532448b6 filters, total 20 results",
+                       "source_filename":  "Screenshot 2026-12-12 172951.png",
+                       "file":  "cp2-langfuse-filter-v1.png"
+                   },
+                   {
+                       "method":  "original screenshot copied byte-for-byte",
+                       "sha256":  "e6621649bff4d73be88ce8b0af34645dd7d626c71a08d3b20af670f7937374e9",
+                       "purpose":  "T007 input and priority P2 output, trace 5b0a87d17b9b8fafc811af7e2b299523",
+                       "source_filename":  "Screenshot 2026-12-12 175342.png",
+                       "file":  "cp2-trace-priority-t007.png"
+                   },
+                   {
+                       "method":  "original screenshot copied byte-for-byte",
+                       "sha256":  "c4a4309fb3b1aee09171e7fab6f62381db50b2761a8ba50e3665174040f29d35",
+                       "purpose":  "T022 input and priority P2 output, trace 0d692ba61d36a559a7563c12fdbe29bc",
+                       "source_filename":  "Screenshot 2026-12-12 182037.png",
+                       "file":  "cp2-trace-priority-t022.png"
+                   }
+               ],
+    "files_verified_unchanged":  true,
+    "description":  "CP2 Langfuse screenshots supplied by the student"
+}

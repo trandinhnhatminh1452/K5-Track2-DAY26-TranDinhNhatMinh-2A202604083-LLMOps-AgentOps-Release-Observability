@@ -1,0 +1,46 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "student_id": "2A202604083",
+  "checks": {
+    "four_distinct_traces": true,
+    "say_hello_called_in_examples_1_2_4": true,
+    "named_trace_attributes": true,
+    "pipeline_trace_name": true,
+    "researcher_before_writer": true,
+    "writer_receives_researcher_output": true,
+    "pipeline_token_usage_recorded": true,
+    "feedback_on_correct_trace": true,
+    "adk_request_span_present": true,
+    "no_error_spans": true
+  },
+  "trace_ids": {
+    "example1": "75448fad824a8cbb7fce043732985568",
+    "example2": "da44eba1529f0a225c068a428b21ef0b",
+    "example3": "44a37b8f4674bac4a8f1455732d7cd78",
+    "example4": "fb99c8025078405955c66a7d2f015f67"
+  },
+  "trace_urls": {
+    "example1": "https://cloud.langfuse.com/project/[REDACTED]/traces/75448fad824a8cbb7fce043732985568",
+    "example2": "https://cloud.langfuse.com/project/[REDACTED]/traces/da44eba1529f0a225c068a428b21ef0b",
+    "example3": "https://cloud.langfuse.com/project/[REDACTED]/traces/44a37b8f4674bac4a8f1455732d7cd78",
+    "example4": "https://cloud.langfuse.com/project/[REDACTED]/traces/fb99c8025078405955c66a7d2f015f67"
+  },
+  "researcher_usage": {
+    "input": 20,
+    "output": 58,
+    "total": 78
+  },
+  "writer_usage": {
+    "input": 125,
+    "output": 38,
+    "total": 163
+  },
+  "screenshots_captured": true,
+  "screenshot_files": [
+    "cp1-trace-example1.png",
+    "cp1-trace-named.png",
+    "cp1-trace-pipeline.png",
+    "cp1-trace-score.png"
+  ],
+  "screenshots_source": "User-provided Langfuse screenshots; examples 2 and 3 concatenate two originals without pixel changes"
+}

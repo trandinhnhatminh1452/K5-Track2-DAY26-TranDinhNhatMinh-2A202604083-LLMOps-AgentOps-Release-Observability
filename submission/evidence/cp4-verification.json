@@ -1,0 +1,161 @@
+{
+  "checks": {
+    "all_four_evaluations_match_langfuse": true,
+    "eighty_traces_and_148_scores_verified": true,
+    "paused_kept_production_at_v1": true,
+    "promoted_v2_after_pass": true,
+    "same_candidate_version_reused": true,
+    "langfuse_production_prompt_is_v2": true,
+    "priority_improves_and_t022_is_fixed": true,
+    "remaining_t007_error_is_documented": true
+  },
+  "evaluations": [
+    {
+      "release_id": "rel-c4701b5ff4",
+      "action": "paused",
+      "role": "baseline",
+      "report": "submission/reports/rel-c4701b5ff4-baseline.json",
+      "session_id": "baseline-43f5092e",
+      "version": "v1-417e8368",
+      "trace_count": 20,
+      "score_count": 34,
+      "trace_ids_match": true,
+      "versions_match": true,
+      "outputs_match": true,
+      "scores_match": true
+    },
+    {
+      "release_id": "rel-c4701b5ff4",
+      "action": "paused",
+      "role": "candidate",
+      "report": "submission/reports/rel-c4701b5ff4-candidate.json",
+      "session_id": "candidate-f316f88d",
+      "version": "cand-73c54c42",
+      "trace_count": 20,
+      "score_count": 34,
+      "trace_ids_match": true,
+      "versions_match": true,
+      "outputs_match": true,
+      "scores_match": true
+    },
+    {
+      "release_id": "rel-5a000cc2f1",
+      "action": "promoted",
+      "role": "baseline",
+      "report": "submission/reports/rel-5a000cc2f1-baseline.json",
+      "session_id": "baseline-abee7d07",
+      "version": "v1-417e8368",
+      "trace_count": 20,
+      "score_count": 40,
+      "trace_ids_match": true,
+      "versions_match": true,
+      "outputs_match": true,
+      "scores_match": true
+    },
+    {
+      "release_id": "rel-5a000cc2f1",
+      "action": "promoted",
+      "role": "candidate",
+      "report": "submission/reports/rel-5a000cc2f1-candidate.json",
+      "session_id": "candidate-2e2a737c",
+      "version": "cand-73c54c42",
+      "trace_count": 20,
+      "score_count": 40,
+      "trace_ids_match": true,
+      "versions_match": true,
+      "outputs_match": true,
+      "scores_match": true
+    }
+  ],
+  "comparison": {
+    "v1": {
+      "n": 20,
+      "scored": 20,
+      "judge_coverage": 1.0,
+      "json_valid_rate": 1.0,
+      "category_acc": 0.85,
+      "priority_acc": 0.7,
+      "escalate_acc": 0.85,
+      "score": 0.8,
+      "tool_error_rate": 0.0,
+      "p95_latency_ms": 1082.3,
+      "cost_per_item_usd": 6.4e-05
+    },
+    "v2": {
+      "n": 20,
+      "scored": 20,
+      "judge_coverage": 1.0,
+      "json_valid_rate": 1.0,
+      "category_acc": 0.9,
+      "priority_acc": 0.95,
+      "escalate_acc": 0.95,
+      "score": 0.933333,
+      "tool_error_rate": 0.0,
+      "p95_latency_ms": 1169.7,
+      "cost_per_item_usd": 9.5e-05
+    },
+    "examples": [
+      {
+        "ticket_id": "T007",
+        "v1_trace_id": "4a37294efb4ccc12a0ae66b67adc72de",
+        "v2_trace_id": "6c54fd1e6da7bb95778b33098886b032",
+        "v1_output": {
+          "category": "hang_hong",
+          "priority": "P2",
+          "escalate": true,
+          "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"
+        },
+        "v2_output": {
+          "category": "hang_hong",
+          "priority": "P2",
+          "escalate": true,
+          "summary": "[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t"
+        },
+        "v1_correct": {
+          "category": true,
+          "priority": false,
+          "escalate": true
+        },
+        "v2_correct": {
+          "category": true,
+          "priority": false,
+          "escalate": true
+        }
+      },
+      {
+        "ticket_id": "T022",
+        "v1_trace_id": "6ac8db4eb5d62e90c5ed11acfa414d62",
+        "v2_trace_id": "4baa357a774962f2815034d8c9409bb1",
+        "v1_output": {
+          "category": "khac",
+          "priority": "P2",
+          "escalate": false,
+          "summary": "[khac/P2] Cho tôi hỏi LogiX có nhận gửi hàng đi Hà Nội vào cuối tuần không?"
+        },
+        "v2_output": {
+          "category": "khac",
+          "priority": "P3",
+          "escalate": false,
+          "summary": "[khac/P3] Cho tôi hỏi LogiX có nhận gửi hàng đi Hà Nội vào cuối tuần không?"
+        },
+        "v1_correct": {
+          "category": true,
+          "priority": false,
+          "escalate": true
+        },
+        "v2_correct": {
+          "category": true,
+          "priority": true,
+          "escalate": true
+        }
+      }
+    ]
+  },
+  "github_pr_created": false,
+  "github_ci_verified": false,
+  "pending": [
+    "Approval to push lab artifacts to public GitHub repository",
+    "PR eval-gate check and merge",
+    "PR and Langfuse screenshots"
+  ]
+}

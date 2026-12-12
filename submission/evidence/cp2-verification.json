@@ -1,0 +1,27 @@
+{
+  "run_id": "eval-main-532448b6",
+  "version": "v1-417e8368",
+  "checks": {
+    "production_is_v1": true,
+    "registered_digest_matches_report": true,
+    "baseline_has_20_scored_items": true,
+    "baseline_trace_ids_match_langfuse": true,
+    "all_observations_have_v1_version": true,
+    "all_observations_have_student_and_session": true,
+    "trace_outputs_match_baseline": true,
+    "all_40_scores_match_report": true,
+    "langfuse_production_prompt_matches_digest": true
+  },
+  "observation_types": {
+    "GENERATION": 20,
+    "TOOL": 10
+  },
+  "score_count": 40,
+  "screenshots_captured": true,
+  "screenshot_files": [
+    "cp2-langfuse-filter-v1.png",
+    "cp2-trace-priority-t007.png",
+    "cp2-trace-priority-t022.png"
+  ],
+  "screenshots_source": "User-provided Langfuse screenshots copied unchanged"
+}
