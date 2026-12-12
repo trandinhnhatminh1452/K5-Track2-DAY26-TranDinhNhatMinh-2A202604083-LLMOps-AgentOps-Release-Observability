@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "production_remains_v1": true,
+    "baseline_and_both_experiments_reproduce_exact_metrics": true,
+    "ten_samples_are_inconclusive_without_quality_checks": true,
+    "temperature_experiment_has_twenty_scored_samples": true,
+    "temperature_gate_fails_only_score_drop": true,
+    "all_five_quality_checks_present_in_order": true,
+    "saved_gate_results_match_current_decide": true,
+    "thirty_traces_and_sixty_scores_verified": true
+  },
+  "online_evaluations": [
+    {
+      "report": "submission/reports/cp3-v1-limit10.json",
+      "run_id": "eval-main-797e1058",
+      "trace_count": 10,
+      "score_count": 20,
+      "traced": true,
+      "all_trace_ids_found": true,
+      "all_versions_correct": true,
+      "all_trace_outputs_match": true,
+      "all_scores_match": true
+    },
+    {
+      "report": "submission/reports/cp3-v1-temp09.json",
+      "run_id": "eval-main-ac6ea82b",
+      "trace_count": 20,
+      "score_count": 40,
+      "traced": true,
+      "all_trace_ids_found": true,
+      "all_versions_correct": true,
+      "all_trace_outputs_match": true,
+      "all_scores_match": true
+    }
+  ],
+  "baseline_report": "submission/reports/eval-v1-417e8368.json",
+  "policy_version": "gate-v1"
+}
