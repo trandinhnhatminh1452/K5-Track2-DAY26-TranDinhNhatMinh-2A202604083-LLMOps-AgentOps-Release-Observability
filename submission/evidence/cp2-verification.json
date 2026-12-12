@@ -17,5 +17,11 @@
     "TOOL": 10
   },
   "score_count": 40,
-  "screenshots_captured": false
+  "screenshots_captured": true,
+  "screenshot_files": [
+    "cp2-langfuse-filter-v1.png",
+    "cp2-trace-priority-t007.png",
+    "cp2-trace-priority-t022.png"
+  ],
+  "screenshots_source": "User-provided Langfuse screenshots copied unchanged"
 }

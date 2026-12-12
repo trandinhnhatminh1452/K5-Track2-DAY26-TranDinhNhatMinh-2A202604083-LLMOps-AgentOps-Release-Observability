@@ -1,6 +1,14 @@
-# Ảnh bằng chứng CP2 cần bổ sung
+# Ảnh bằng chứng CP2
 
-Code, baseline và dữ liệu Langfuse đã được kiểm tra; chưa có ảnh chụp giao diện CP2. Giữ nguyên trace ID trong ảnh; không chụp API key hoặc email.
+Đã lưu đủ ba ảnh chụp giao diện CP2 do học viên cung cấp, giữ nguyên file và trace ID. Nội dung đã được đối chiếu với report baseline. SHA-256 và tên file nguồn nằm trong [manifest](cp2-screenshot-manifest.json).
+
+| Bằng chứng | File ảnh |
+|---|---|
+| Lọc version `v1-417e8368`, session `eval-main-532448b6`, tổng 20 kết quả | [Danh sách v1](cp2-langfuse-filter-v1.png) |
+| T007: input và output `priority=P2`, gold P1 | [Trace T007](cp2-trace-priority-t007.png) |
+| T022: input và output `priority=P2`, gold P3 | [Trace T022](cp2-trace-priority-t022.png) |
+
+Các mục dưới mô tả nội dung cần có để đối chiếu ảnh đã lưu.
 
 ## 1. Danh sách lọc theo version
 
